@@ -1,0 +1,670 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Nirmal Kishore | Developer Portfolio</title>
+
+    <link rel="stylesheet" href="./style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+    
+/* ===== GLOBAL STYLES ===== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: #0b1120;
+    color: #ffffff;
+    line-height: 1.7;
+}
+
+:root {
+    --blue: #00c8ff;
+    --dark-card: #111c32;
+    --text-light: #aab8d0;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+/* ===== NAVBAR ===== */
+
+header {
+    width: 100%;
+    background: #0b1120;
+    position: fixed;
+    top: 0;
+    z-index: 1000;
+    border-bottom: 1px solid #1d2b45;
+}
+
+.navbar {
+    max-width: 1200px;
+    margin: auto;
+    padding: 18px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 28px;
+    font-weight: 700;
+}
+
+.logo span {
+    color: var(--blue);
+}
+
+.nav-links {
+    display: flex;
+    gap: 25px;
+    list-style: none;
+}
+
+.nav-links a {
+    font-size: 14px;
+    color: var(--text-light);
+    transition: 0.3s;
+}
+
+.nav-links a:hover {
+    color: var(--blue);
+}
+
+/* ===== HERO SECTION ===== */
+
+.hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    max-width: 1200px;
+    margin: auto;
+    padding: 120px 30px 60px;
+    gap: 50px;
+}
+
+.hero-content {
+    max-width: 650px;
+    animation: slideLeft 1s ease;
+}
+
+.intro {
+    color: var(--blue);
+    letter-spacing: 4px;
+    font-size: 14px;
+    margin-bottom: 15px;
+}
+
+.hero h1 {
+    font-size: clamp(35px, 5vw, 60px);
+    line-height: 1.2;
+    margin-bottom: 15px;
+}
+
+.hero h1 span {
+    color: var(--blue);
+}
+
+.hero h2 {
+    font-size: 25px;
+    color: var(--text-light);
+    margin-bottom: 20px;
+}
+
+.hero-description {
+    color: var(--text-light);
+    max-width: 550px;
+}
+
+.hero-buttons {
+    margin-top: 30px;
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.btn {
+    padding: 12px 25px;
+    background: var(--blue);
+    color: #06111f;
+    border-radius: 6px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 0 20px #00c8ff66;
+}
+
+.btn.secondary {
+    background: transparent;
+    color: var(--blue);
+    border: 1px solid var(--blue);
+}
+
+/* ===== PROFILE CIRCLE ===== */
+
+.hero-image {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.profile-circle {
+    width: 280px;
+    height: 280px;
+    border-radius: 50%;
+    border: 3px solid var(--blue);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 70px;
+    font-weight: 700;
+    color: var(--blue);
+    background: linear-gradient(135deg, #111c32, #07101e);
+    box-shadow: 0 0 35px #00c8ff30;
+    animation: float 4s ease-in-out infinite;
+}
+
+/* ===== COMMON SECTIONS ===== */
+
+.section {
+    padding: 100px 30px;
+    max-width: 1200px;
+    margin: auto;
+}
+
+.section-title {
+    font-size: 38px;
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.section-title span {
+    color: var(--blue);
+}
+
+/* ===== ABOUT ===== */
+
+.about-card {
+    background: var(--dark-card);
+    padding: 35px;
+    border-radius: 12px;
+    border: 1px solid #1d2b45;
+    color: var(--text-light);
+}
+
+.about-card p {
+    margin-bottom: 18px;
+}
+
+/* ===== SKILLS ===== */
+
+.skills-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+}
+
+.skill-card {
+    background: var(--dark-card);
+    padding: 30px;
+    border-radius: 12px;
+    border: 1px solid #1d2b45;
+    transition: 0.3s;
+}
+
+.skill-card:hover {
+    transform: translateY(-8px);
+    border-color: var(--blue);
+    box-shadow: 0 0 20px #00c8ff15;
+}
+
+.skill-card h3 {
+    color: var(--blue);
+    margin-bottom: 15px;
+}
+
+.skill-card p {
+    color: var(--text-light);
+    margin-bottom: 8px;
+}
+
+/* ===== EDUCATION ===== */
+
+.timeline {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+.timeline-card {
+    background: var(--dark-card);
+    border-left: 4px solid var(--blue);
+    padding: 25px;
+    border-radius: 8px;
+}
+
+.timeline-card h3 {
+    margin-bottom: 10px;
+}
+
+.timeline-card p {
+    color: var(--text-light);
+}
+
+/* ===== CERTIFICATIONS ===== */
+
+.cert-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+}
+
+.cert-card {
+    padding: 30px;
+    background: var(--dark-card);
+    border: 1px solid #1d2b45;
+    border-radius: 12px;
+    transition: 0.3s;
+}
+
+.cert-card:hover {
+    border-color: var(--blue);
+    transform: translateY(-5px);
+}
+
+.cert-card h3 {
+    color: var(--blue);
+    margin-bottom: 12px;
+}
+
+.cert-card p {
+    color: var(--text-light);
+}
+
+/* ===== CONTACT ===== */
+
+.contact {
+    text-align: center;
+}
+
+.contact > p {
+    color: var(--text-light);
+    margin-bottom: 30px;
+}
+
+.contact-links {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.contact-links a {
+    border: 1px solid var(--blue);
+    color: var(--blue);
+    padding: 12px 25px;
+    border-radius: 6px;
+    transition: 0.3s;
+}
+
+.contact-links a:hover {
+    background: var(--blue);
+    color: #06111f;
+}
+
+/* ===== FOOTER ===== */
+
+footer {
+    text-align: center;
+    padding: 25px;
+    background: #070c17;
+    color: var(--text-light);
+    font-size: 13px;
+    border-top: 1px solid #1d2b45;
+}
+
+/* ===== ANIMATIONS ===== */
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-15px);
+    }
+}
+
+@keyframes slideLeft {
+    from {
+        opacity: 0;
+        transform: translateX(-40px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* ===== RESPONSIVE DESIGN ===== */
+
+@media (max-width: 900px) {
+    .navbar {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .nav-links {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+    }
+
+    .hero {
+        flex-direction: column-reverse;
+        text-align: center;
+        padding-top: 160px;
+    }
+
+    .hero-buttons {
+        justify-content: center;
+    }
+
+    .hero-description {
+        margin: auto;
+    }
+
+    .profile-circle {
+        width: 200px;
+        height: 200px;
+        font-size: 50px;
+    }
+}
+
+@media (max-width: 600px) {
+    .skills-grid,
+    .cert-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .section-title {
+        font-size: 30px;
+    }
+
+    .hero h2 {
+        font-size: 20px;
+    }
+
+    .nav-links {
+        gap: 10px;
+    }
+
+    .nav-links a {
+        font-size: 12px;
+    }
+}
+html {
+    overflow-x: hidden;
+}
+
+body {
+    width: 100%;
+    margin: 0;
+    padding: 0;
+}
+
+.hero,
+.section,
+.navbar {
+    width: 100%;
+    max-width: 1200px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.hero {
+    padding-top: 150px;
+}
+
+a {
+    color: #00c8ff;
+}
+
+@media (max-width: 600px) {
+    .hero,
+    .section {
+        padding-left: 20px;
+        padding-right: 20px;
+    }
+}
+</style>
+</head>
+
+
+<body>
+
+    <header>
+        <nav class="navbar">
+            <h2 class="logo">Nirmal<span>.</span></h2>
+
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#education">Education</a></li>
+                <li><a href="#certifications">Certifications</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <p class="intro">HELLO, I'M</p>
+
+            <h1>Nirmal Kishore <span>B S</span></h1>
+
+            <h2>Aspiring Software Developer</h2>
+
+            <p class="hero-description">
+                AI & Data Science student passionate about Python,
+                problem solving, Data Structures and Algorithms,
+                and building meaningful software.
+            </p>
+
+            <div class="hero-buttons">
+                <a href="#contact" class="btn">Contact Me</a>
+
+                <a href="https://github.com/nirmalkishore26"
+                   target="_blank" class="btn secondary">
+                    GitHub Profile
+                </a>
+                <a href="resume.pdf" class="btn secondary" download>
+    Download Resume
+</a>
+            </div>
+        </div>
+
+      <div class="hero-image">
+    <img src="profile.jpg" alt="Nirmal Kishore"
+         class="profile-photo"
+         style="width:280px; height:280px; object-fit:cover; border-radius:50%; display:block;">
+</div>
+    </section>
+
+    <section id="about" class="section">
+        <h2 class="section-title">About <span>Me</span></h2>
+
+        <div class="about-card">
+            <p>
+                I am a B.Tech Artificial Intelligence and Data Science
+                student at V.S.B College of Engineering Technical Campus,
+                Coimbatore.
+            </p>
+
+            <p>
+                I have a strong foundation in Python and a keen interest
+                in Data Structures and Algorithms, software development,
+                and web technologies.
+            </p>
+
+            <p>
+                I enjoy logical problem solving, analytical thinking,
+                and continuously improving my technical skills.
+                I am looking for internship and entry-level opportunities
+                where I can learn, collaborate, and contribute.
+            </p>
+        </div>
+    </section>
+
+    <section id="skills" class="section">
+        <h2 class="section-title">My <span>Skills</span></h2>
+
+        <div class="skills-grid">
+
+            <div class="skill-card">
+                <h3>Programming</h3>
+                <p>Python</p>
+                <p>Java (Foundational)</p>
+            </div>
+
+            <div class="skill-card">
+                <h3>Technical Interests</h3>
+                <p>Data Structures & Algorithms</p>
+                <p>Software Development</p>
+                <p>Web Development</p>
+            </div>
+
+            <div class="skill-card">
+                <h3>Tools & IDEs</h3>
+                <p>VS Code</p>
+                <p>PyCharm</p>
+                <p>Git & GitHub</p>
+                <p>Canva</p>
+            </div>
+
+            <div class="skill-card">
+                <h3>Professional Skills</h3>
+                <p>Analytical Reasoning</p>
+                <p>Logical Problem Solving</p>
+                <p>Team Collaboration</p>
+                <p>Communication & Adaptability</p>
+            </div>
+
+        </div>
+    </section>
+
+    <section id="education" class="section">
+        <h2 class="section-title">My <span>Education</span></h2>
+
+        <div class="timeline">
+
+            <div class="timeline-card">
+                <h3>B.Tech - Artificial Intelligence & Data Science</h3>
+                <p>V.S.B College of Engineering Technical Campus</p>
+                <p>Coimbatore | 2024 - 2028</p>
+                <p>CGPA: 8.00 (up to 4th semester)</p>
+            </div>
+
+            <div class="timeline-card">
+                <h3>Higher Secondary - HSC</h3>
+                <p>RKR GRKS Matric Higher Secondary School</p>
+                <p>2024 | 74.8%</p>
+            </div>
+
+            <div class="timeline-card">
+                <h3>SSLC - 10th Standard</h3>
+                <p>RKR GRKS Matric Higher Secondary School</p>
+                <p>2022 | 72%</p>
+            </div>
+
+        </div>
+    </section>
+
+    <section id="certifications" class="section">
+        <h2 class="section-title">Certifications & <span>Training</span></h2>
+
+        <div class="cert-grid">
+
+            <div class="cert-card">
+                <h3>Data Science with Python</h3>
+                <p>Internship - Appin Technologies</p>
+            </div>
+
+            <div class="cert-card">
+                <h3>Workshop in LLM AI Agents</h3>
+                <p>KPR College of Engineering, Coimbatore</p>
+            </div>
+
+        </div>
+    </section>
+
+    <section id="contact" class="section contact">
+        <h2 class="section-title">Contact <span>Me</span></h2>
+
+        <p>Let's connect and explore opportunities together.</p>
+
+        <div class="contact-links">
+            <a href="mailto:nirmalkishore26@gmail.com">Email Me</a>
+
+            <a href="https://www.linkedin.com/in/nirmal-kishore-8278b7356/"
+               target="_blank">LinkedIn</a>
+
+            <a href="https://github.com/nirmalkishore26"
+               target="_blank">GitHub</a>
+        </div>
+    </section>
+
+    <footer>
+        <p>Designed & Built by Nirmal Kishore B S</p>
+        <p>© 2026 All Rights Reserved</p>
+    </footer>
+
+    <script src="script.js"></script>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    const photo = document.querySelector(".profile-photo");
+
+    if (!photo) return;
+
+    let position = 0;
+    let direction = 1;
+
+    function floatPhoto() {
+        position += direction * 0.25;
+
+        if (position >= 15) direction = -1;
+        if (position <= -15) direction = 1;
+
+        photo.style.transform = `translateY(${position}px)`;
+
+        requestAnimationFrame(floatPhoto);
+    }
+
+    floatPhoto();
+});
+</script>
+</body>
+</html>
